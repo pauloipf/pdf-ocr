@@ -7,7 +7,9 @@ import os
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Converter PDF digitalizado em PDF pesquisável.")
+    parser = argparse.ArgumentParser(
+        description="Converter PDF digitalizado em PDF pesquisável."
+    )
     parser.add_argument("input_pdf", help="Caminho do PDF de entrada")
     parser.add_argument("output_pdf", help="Caminho do PDF pesquisável de saída")
 
@@ -30,7 +32,7 @@ def main():
         # Gera PDF OCR da página
         ocr_pdf_path = f"ocr_page_{i}.pdf"
         with open(ocr_pdf_path, "wb") as f:
-            pdf_bytes = pytesseract.image_to_pdf_or_hocr(img_path, extension='pdf')
+            pdf_bytes = pytesseract.image_to_pdf_or_hocr(img_path, extension="pdf")
             f.write(pdf_bytes)
 
         temp_ocr_pdfs.append(ocr_pdf_path)
